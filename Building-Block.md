@@ -42,15 +42,25 @@ Performs a segmentation task, you can choose which images and which channels to 
 
 ## Straightening
 
-* straightening_source: The images that will be straightened. The first element of the list is the column of the csv file you want to process, the second element is the channel(s) you want to straighten.
-* straightening_masks: The masks that will be used to straighten the source image.
+* **straightening_source**: The images that will be straightened. The first element of the list is the column of the csv file you want to process, the second element is the channel(s) you want to straighten.
+* **straightening_masks**: The masks that will be used to straighten the source image.
 
 ### Example
 
-`straightening_source: [['analysis/ch1_seg', null]]
-straightening_masks: ['analysis/ch1_seg']
-`
+`straightening_source: [['analysis/ch1_seg', null]]'
+'straightening_masks: ['analysis/ch1_seg']'
+
 Will straighten the masks of channel 1 using the masks of channel 1.
+
+## Volume computation
+
+* **volume_computation_masks**: The masks used to compute volume assuming rotational symmetry.
+
+### Example
+
+`volume_computation_masks: ['analysis/ch1_seg_str']`
+
+Computes the volume of the straightened masks of channel 1.
 
 
 
