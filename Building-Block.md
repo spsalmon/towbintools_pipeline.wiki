@@ -47,8 +47,9 @@ Performs a segmentation task, you can choose which images and which channels to 
 
 ### Example
 
-`straightening_source: [['analysis/ch1_seg', null]]'
-'straightening_masks: ['analysis/ch1_seg']'
+`straightening_source: [['analysis/ch1_seg', null]]`
+
+`straightening_masks: ['analysis/ch1_seg']`
 
 Will straighten the masks of channel 1 using the masks of channel 1.
 
