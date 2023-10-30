@@ -23,7 +23,11 @@ Both your blocks will thus use ilastik to perform their segmentation. However, b
 
 `segmentation_method: ["ilastik", "edge_based"]`
 
-The first segmentation block would use ilastik and the second one would use Sobel segmentation. 
+The first segmentation block would use ilastik and the second one would use Sobel segmentation.
+
+If you ever want to leave an option empty, use the keyword **null**.
+
+All the results of the block executions will be stored in the experiment's csv file. In it, they will be under the column "analysis/tast_output_name". For example, if you segment do straightening on the first channel of the raw images, the corresponding column would be : analysis/ch1_seg
 
 # Building block types
 
@@ -31,9 +35,25 @@ The first segmentation block would use ilastik and the second one would use Sobe
 
 Performs a segmentation task, you can choose which images and which channels to segment, what method to use, and to add or not some preprocessing on the images. Here are the most important configuration options:
 
-* segmentation_method: selects the segmentation method, can be either **edge_based, deep_learning, or ilastik**.
-* segmentation_channels: selects the channel(s) of the images used to perform segmentation, eg: [0] will only use the first channel, [0,1] will use the first and second channel **at once** (usefull for deep learning for example). You have to put the channel number into brackets, and remember, Python starts counting at 0.
-* model_path: path to the saved deep learning model you want to use.
-* ilastik_project_path: path to the ilastik project you want to use.
+* **segmentation_method**: selects the segmentation method, can be either **edge_based, deep_learning, or ilastik**.
+* **segmentation_channels**: selects the channel(s) of the images used to perform segmentation, eg: [0] will only use the first channel, [0,1] will use the first and second channel **at once** (usefull for deep learning for example). You have to put the channel number into brackets, and remember, Python starts counting at 0.
+* **model_path**: path to the saved deep learning model you want to use.
+* **ilastik_project_path**: path to the ilastik project you want to use.
+
+## Straightening
+
+* straightening_source: The images that will be straightened. The first element of the list is the column of the csv file you want to process, the second element is the channel(s) you want to straighten.
+* straightening_masks: The masks that will be used to straighten the source image.
+
+### Example
+
+`straightening_source: [['analysis/ch1_seg', null]]
+straightening_masks: ['analysis/ch1_seg']
+`
+Will straighten the masks of channel 1 using the masks of channel 1.
+
+
+
+
 
 
