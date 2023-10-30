@@ -63,7 +63,37 @@ Will straighten the masks of channel 1 using the masks of channel 1.
 
 Computes the volume of the straightened masks of channel 1.
 
+## Classification
 
+* **classification_source**: images you want classified. For now, it only works with either one channel or mask images, but this could be changed later.
+* **classifier**: path to the XGBoost model used for classification.
+
+### Example
+
+`classification_source: ['analysis/ch1_seg_str']`
+`classifier: ["./models/worm_type_classifier.json"]`
+
+## Molt detection
+
+* molt_detection_volume: the column containing the volume computations.
+* molt_detection_worm_type: the column containing the worm type classifications.
+
+### Example
+
+`molt_detection_volume: ['ch1_seg_str_volume']`
+`molt_detection_worm_type: ['ch1_seg_str_worm_type']`
+
+## Fluorescence quantification
+
+* fluorescence_quantification_source: The image column and channel (one channel only) that will be used to measure the fluorescence levels.
+* fluorescence_quantification_masks: The mask column. The fluorescence will be measure only in the masked parts of each image.
+* fluorescence_quantification_normalization: How the measurement will be normalized, can be either: **area, mean, max or null**
+
+### Example
+
+`fluorescence_quantification_source: [['raw', 0]]`
+`fluorescence_quantification_masks: ['analysis/ch1_seg']`
+`fluorescence_quantification_normalization: ['area']`
 
 
 
