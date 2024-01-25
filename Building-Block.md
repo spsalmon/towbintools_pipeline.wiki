@@ -4,12 +4,12 @@ A building block represents a single simple task, such as : segment the first ch
 
 To be efficiently implemented, all workflows need to be divided into single building blocks. As for now, those are the building block types available:
 
-* segmentation
-* straightening
-* volume computation
-* classification
-* molt detection
-* fluorescence quantification
+* segmentation : "segmentation" building block
+* straightening : "straightening" building block
+* volume computation : "volume_computation" building block
+* classification : "classification" building block
+* molt detection : "molt_detection" building block
+* fluorescence quantification : "fluorescence_quantification" building block
 
 More may be added in the future and others might be merged together as to facilitate the creation of more complex and personalized pipelines.
 
