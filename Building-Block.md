@@ -71,6 +71,7 @@ Computes the volume of the straightened masks of channel 1.
 ### Example
 
 `classification_source: ['analysis/ch1_seg_str']`
+
 `classifier: ["./models/worm_type_classifier.json"]`
 
 ## Molt detection
@@ -81,6 +82,7 @@ Computes the volume of the straightened masks of channel 1.
 ### Example
 
 `molt_detection_volume: ['ch1_seg_str_volume']`
+
 `molt_detection_worm_type: ['ch1_seg_str_worm_type']`
 
 ## Fluorescence quantification
@@ -92,7 +94,9 @@ Computes the volume of the straightened masks of channel 1.
 ### Example
 
 `fluorescence_quantification_source: [['raw', 0]]`
+
 `fluorescence_quantification_masks: ['analysis/ch1_seg']`
+
 `fluorescence_quantification_normalization: ['area']`
 
 ## Custom building block
@@ -107,7 +111,57 @@ This block lets you run any alien script as part of the pipeline, and to integra
 ### Example
 
 `custom_script_path: ["/home/spsalmon/test_custom_script.py"]`
+
 `custom_script_name: ["test_custom_script"]`
+
 `custom_script_return_type: ["subdir"]`
+
 `custom_script_parameters: [["-i testinput", "-e example"]]`
+
+### Custom script example
+
+By default every custom script will be fed the path to the analysis filemap through the -f argument and the output path through the -o argument, so your custom scripts should have a way to parse them. Here is a small example python script that does just that and outputs either and random csv or a random set of images. In this example, -i is a custom option (as defined above in the configuration example), it is not mandatory.
+
+```python
+import pandas as pd
+import numpy as np
+import os
+import argparse
+from tifffile import imwrite
+
+def get_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('-i', '--input', type=str, help='input')
+    parser.add_argument('-f', '--filemap', type=str, help='filemap path')
+    parser.add_argument('-o', '--output', type=str, help='output')
+    return parser.parse_args()
+
+def process_data(df):
+    # create a dataframe with the same Time and Point columns as df
+    # and random values
+    new_df = pd.DataFrame(columns=['Time', 'Point', 'Value'])
+    new_df['Time'] = df['Time']
+    new_df['Point'] = df['Point']
+    new_df['Value'] = np.random.randint(0, 100, size=len(df))
+    return new_df
+
+def create_test_images(df, output_path):
+    # create a test image for each row in df
+    for i, row in df.iterrows():
+        img = np.random.randint(0, 255, size=(100, 100))
+        img_path = os.path.join(output_path, f'Time{row["Time"]}_Point{row["Point"]}.tiff')
+        imwrite(img_path, img, compression='zlib')
+
+def main():
+    args = get_args()
+    print(f'input: {args.input}')
+    print(f'output: {args.output}')
+    df = pd.read_csv(args.filemap)
+    # test_output = process_data(df)
+    # test_output.to_csv(args.output, index=False)
+    create_test_images(df, args.output)
+
+if __name__ == '__main__':
+    main()
+```
 
