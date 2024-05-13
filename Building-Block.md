@@ -95,6 +95,19 @@ Computes the volume of the straightened masks of channel 1.
 `fluorescence_quantification_masks: ['analysis/ch1_seg']`
 `fluorescence_quantification_normalization: ['area']`
 
+## Custom building block
 
+This block lets you run any alien script as part of the pipeline, and to integrate the results in the filemap. As it's impossible to predict what the output will be, the rerun option for this script is way less smart. If rerun is false, the script won't run if the folder or file it's supposed to output already exists. If rerun is set to true, then everything will be rerun. It is important to note that if you want the output if your script to be added correctly to the filemap, it should follow the Time, Point convention. Output images should contain Time{time_nb}_Point{point_nb} in their name and output csv should have a Time and Point column so they can be concatenated.
 
+* **custom_script_path** : The path to your custom script. It can either be a python '*.py' or bash '*.sh' file.
+* **custom_script_name** : The name that will be used for naming the filemap column, the output file / output folder
+* **custom_script_return_type** : "subdir" if it outputs a directory of images, "csv" if it outputs a csv (kinda obvious), or null if your script outputs nothing.
+* **custom_script_parameters** : A list of parameters that will be added to the command when your script is called.
+
+### Example
+
+`custom_script_path: ["/home/spsalmon/test_custom_script.py"]`
+`custom_script_name: ["test_custom_script"]`
+`custom_script_return_type: ["subdir"]`
+`custom_script_parameters: [["-i testinput", "-e example"]]`
 
