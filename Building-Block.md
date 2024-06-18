@@ -89,7 +89,8 @@ Computes the volume of the straightened masks of channel 1.
 
 * **fluorescence_quantification_source**: The image column and channel (one channel only) that will be used to measure the fluorescence levels.
 * **fluorescence_quantification_masks**: The mask column. The fluorescence will be measure only in the masked parts of each image.
-* **fluorescence_quantification_aggregation**: How the measurement will be normalized, can be either: **sum, mean, median, min, max, or std**
+* **fluorescence_quantification_aggregation**: How the measurement will be aggregated, can be either: **sum, mean, median, min, max, or std**
+* **fluorescence_background_aggregation: ['median']**: How the background measurement is aggregated, can be either **median, mean, or min**.
 
 ### Example
 
@@ -98,6 +99,8 @@ Computes the volume of the straightened masks of channel 1.
 `fluorescence_quantification_masks: ['analysis/ch1_seg']`
 
 `fluorescence_quantification_aggregation: ['sum']`
+
+`fluorescence_background_aggregation: ['median']`
 
 ## Custom building block
 
