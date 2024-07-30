@@ -35,7 +35,7 @@ All the results of the block executions will be stored in the experiment's csv f
 
 Performs a segmentation task, you can choose which images and which channels to segment, what method to use, and to add or not some preprocessing on the images. Here are the most important configuration options:
 
-* **segmentation_method**: selects the segmentation method, can be either **edge_based, deep_learning, or ilastik**.
+* **segmentation_method**: selects the segmentation method, can be either **edge_based, double_threshold, deep_learning, or ilastik**.
 * **segmentation_channels**: selects the channel(s) of the images used to perform segmentation, eg: [0] will only use the first channel, [0,1] will use the first and second channel **at once** (usefull for deep learning for example). You have to put the channel number into brackets, and remember, Python starts counting at 0.
 * **model_path**: path to the saved deep learning model you want to use.
 * **ilastik_project_path**: path to the ilastik project you want to use.
