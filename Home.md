@@ -4,4 +4,4 @@ This is essentially a tool to build personalized image analysis pipeline using a
 
 This tool works by using [building blocks](Building-Block), each block will then itself use a piece of the big configuration file as its configuration.
 
-
+If you ever encounter a problem while running the pipeline, please take a look at the [common problems](Common-Problems) page !
