@@ -6,7 +6,7 @@ To be efficiently implemented, all workflows need to be divided into single buil
 
 * segmentation : "segmentation" building block
 * straightening : "straightening" building block
-* volume computation : "volume_computation" building block
+* morphology computation : "morphology_computation" building block
 * classification : "classification" building block
 * molt detection : "molt_detection" building block
 * fluorescence quantification : "fluorescence_quantification" building block
@@ -53,15 +53,17 @@ Performs a segmentation task, you can choose which images and which channels to 
 
 Will straighten the masks of channel 1 using the masks of channel 1.
 
-## Volume computation
+## Morphology computation
 
-* **volume_computation_masks**: The masks used to compute volume assuming rotational symmetry.
+* **morphology_computation_masks**: The masks used to compute morphological features.
+* **morphological_features**: List of morphological features to compute. Available features are 'length', 'area', 'volume', 'width_mean', 'width_median', 'width_std', 'width_cv', 'width_skew', 'width_kurtosis', 'width_max', 'width_middle'
 
 ### Example
 
-`volume_computation_masks: ['analysis/ch1_seg_str']`
+`morphology_computation_masks: ['analysis/ch1_seg']`
+`morphological_features: [['length', 'area', 'volume']]`
 
-Computes the volume of the straightened masks of channel 1.
+Computes the length, area and volume of the straightened masks of channel 1.
 
 ## Classification
 
