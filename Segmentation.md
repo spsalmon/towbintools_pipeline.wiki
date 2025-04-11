@@ -31,3 +31,8 @@ Here is the configuration that you could you if you wanted to segment the 1st an
 `model_path: ["pharynx_model.ckpt", "body_model.ckpt"]`
 
 `batch_size: [32]`
+
+This would create 2 new subdirectories in analysis/ and 2 new columns in the experiment's filemap : 
+
+* `analysis/ch2_seg`
+* `analysis/ch1_seg`
