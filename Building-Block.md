@@ -29,7 +29,7 @@ The first segmentation block would use deep learning and the second one would us
 
 Here is a small graphical explanation.
 
-![building_block_explanation](https://github.com/user-attachments/assets/4fc400dd-d217-4f4a-85a0-6ca764100f2b)
+![building_block_explanation](https://github.com/user-attachments/assets/2701c0dc-82f8-4c52-bf74-66a39b49af2f)
 
 If you ever want to leave an option empty, use the keyword **null**.
 
