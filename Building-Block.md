@@ -4,7 +4,7 @@ A building block represents a single atomic task, such as : segment the first ch
 
 To be efficiently implemented, all workflows need to be divided into single building blocks. As for now, those are the building block types available:
 
-* segmentation : "segmentation" building block
+* [segmentation](https://github.com/spsalmon/towbintools_pipeline/wiki/Segmentation) : "segmentation" building block
 * straightening : "straightening" building block
 * morphology computation : "morphology_computation" building block
 * classification : "classification" building block
