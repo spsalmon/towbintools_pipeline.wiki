@@ -33,7 +33,7 @@ Here is a small graphical explanation.
 
 If you ever want to leave an option empty, use the keyword **null**.
 
-All the results of the block executions will be stored in the experiment's csv file. In it, they will be under the column "analysis/tast_output_name". For example, if you segment do straightening on the first channel of the raw images, the corresponding column would be : analysis/ch1_seg
+All the results of the block executions will be stored in the experiment's csv file. In it, they will be under the column "analysis/task_output_name". For example, if you segment the first channel of the raw images, the corresponding column would be : analysis/ch1_seg
 
 # Building block types
 
