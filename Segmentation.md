@@ -14,4 +14,20 @@ Here are the most important configuration options for the segmentation block:
 * batch_size: the amount of images that will be processed at once when using deep learning, please adjust based on your GPU's VRAM and image size.
 * ilastik_project_path: path to the ilastik project you want to use.
 
+Here is the configuration that you could you if you wanted to segment the 1st and 2nd channel of your images (when channel 1 is body and channel 2 is pharynx) : 
 
+`building_blocks: ["segmentation", "segmentation"]`
+
+`segmentation_column: ['raw']`
+
+`segmentation_method: ["deep_learning"]`
+
+`segmentation_channels: [[1], [0]]`
+
+`pixelsize: [0.864]`
+
+`# deep learning segmentation parameters`
+
+`model_path: ["pharynx_model.ckpt", "body_model.ckpt"]`
+
+`batch_size: [32]`
